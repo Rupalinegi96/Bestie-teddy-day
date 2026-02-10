@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Teddy Day, Bestie!</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 20px 20px 60px #d9b9c1, -20px -20px 60px #ffffff;
+            text-align: center;
+            max-width: 350px;
+            border: 5px solid #f8bbd0;
+        }
+
+        .teddy-icon {
+            font-size: 80px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .letter {
+            background: #fff5f8;
+            padding: 20px;
+            border-radius: 15px;
+            color: #4a4a4a;
+            line-height: 1.6;
+            font-style: italic;
+            border-left: 4px solid #f06292;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #ad1457;
+        }
+
+        .heart {
+            color: #e91e63;
+            animation: beat 0.8s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="teddy-icon">🧸</div>
+        <h1>Happy Teddy Day!</h1>
+        
+        <div class="letter">
+            "I’m your emotional support teddy — but also your part-time boss, 
+            full-time drama controller, and lifetime headache <span class="heart">💖</span>"
+        </div>
+
+        <p class="footer">Stay close. I give the best hugs… <br> and the strictest love.</p>
+    </div>
+
+</body>
+</html>
