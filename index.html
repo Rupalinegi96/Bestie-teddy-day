@@ -3,86 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Teddy Day, Bestie!</title>
+    <title>For My Favorite Headache 🧸</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
+        :root {
+            --primary: #ff85a2;
+            --secondary: #fce4ec;
+            --dark-pink: #d81b60;
+        }
+
         body {
-            background-color: #fce4ec;
+            background-color: var(--secondary);
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            overflow: hidden;
         }
 
         .card {
             background: white;
-            padding: 30px;
-            border-radius: 25px;
-            box-shadow: 20px 20px 60px #d9b9c1, -20px -20px 60px #ffffff;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(216, 27, 96, 0.2);
             text-align: center;
-            max-width: 350px;
-            border: 5px solid #f8bbd0;
+            max-width: 380px;
+            width: 90%;
+            border: 4px dashed var(--primary);
+            position: relative;
         }
 
-        .teddy-icon {
-            font-size: 80px;
-            margin-bottom: 10px;
-            display: inline-block;
-            animation: float 3s ease-in-out infinite;
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
+        .teddy-container {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .teddy-container:hover {
+            transform: scale(1.1) rotate(5deg);
         }
 
         h1 {
-            color: #d81b60;
-            font-size: 1.5rem;
-            margin-bottom: 15px;
+            color: var(--dark-pink);
+            font-size: 1.8rem;
+            margin: 10px 0;
         }
 
-        .letter {
-            background: #fff5f8;
+        .quote-box {
+            background: #fffafa;
             padding: 20px;
             border-radius: 15px;
-            color: #4a4a4a;
-            line-height: 1.6;
+            color: #555;
             font-style: italic;
-            border-left: 4px solid #f06292;
+            border: 1px solid #ffebee;
+            margin: 20px 0;
+            line-height: 1.5;
         }
 
-        .footer {
-            margin-top: 20px;
+        .bestie-btn {
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
             font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        .bestie-btn:hover {
+            background: #ad1457;
+            transform: translateY(-2px);
+        }
+
+        #secret-message {
+            display: none;
+            margin-top: 20px;
             color: #ad1457;
+            font-weight: bold;
+            animation: fadeIn 1s;
         }
 
-        .heart {
-            color: #e91e63;
-            animation: beat 0.8s infinite alternate;
-            display: inline-block;
-        }
-
-        @keyframes beat {
-            to { transform: scale(1.2); }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
     </style>
 </head>
 <body>
 
     <div class="card">
-        <div class="teddy-icon">🧸</div>
+        <div class="badge">OFFICIAL BESTIE EDITION</div>
+        
+        <div class="teddy-container" onclick="launchConfetti()">🧸</div>
+        
         <h1>Happy Teddy Day!</h1>
         
-        <div class="letter">
+        <div class="quote-box">
             "I’m your emotional support teddy — but also your part-time boss, 
-            full-time drama controller, and lifetime headache <span class="heart">💖</span>"
+            full-time drama controller, and lifetime headache 💖"
         </div>
 
-        <p class="footer">Stay close. I give the best hugs… <br> and the strictest love.</p>
+        <p style="color: #888; font-size: 0.9rem;">
+            Stay close. I give the best hugs… <br> and the strictest love.
+        </p>
+
+        <button class="bestie-btn" onclick="showSecret()">Tap for Bestie Truth 🗝️</button>
+
+        <div id="secret-message">
+            Warning: You are stuck with this teddy forever! No returns, no exchanges. Love you! 🍬
+        </div>
     </div>
 
+    <script>
+        // Auto-confetti on load
+        window.onload = () => {
+            launchConfetti();
+        };
+
+        function launchConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff85a2', '#fce4ec', '#d81b60']
+            });
+        }
+
+        function showSecret() {
+            document.getElementById('secret-message').style.display = 'block';
+            launchConfetti();
+            document.querySelector('.bestie-btn').style.display = 'none';
+        }
+    </script>
 </body>
 </html>
